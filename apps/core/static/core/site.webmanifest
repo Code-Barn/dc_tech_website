@@ -1,0 +1,23 @@
+{
+  "name": "DC_tech // Enterprise Security",
+  "short_name": "DC_tech",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0F19",
+  "theme_color": "#0B0F19",
+  "description": "Defensive Cyber-Grit operations and security posture management.",
+  "icons": [
+    {
+      "src": "/static/core/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/core/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

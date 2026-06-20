@@ -1,8 +1,15 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en" class="bg-[#0B0F19] text-white">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="{% static 'core/favicon.ico' %}">
+  <link rel="icon" type="image/png" href="{% static 'core/favicon.png' %}">
+  <link rel="manifest" href="{% static 'core/site.webmanifest' %}">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="{% static 'core/icon-192x192.png' %}">
   <title>DC_tech // Enterprise Security</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -89,7 +96,7 @@
     </section>
 
     <!-- ═══ BLUEPRINT GRID ═══ -->
-    <section id="capabilities" class="max-w-6xl mx-auto px-6 pb-20">
+    <section id="capabilities" class="max-w-6xl mx-auto px-6 pb-20 scroll-mt-20">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         {% for card in capabilities %}
         <div class="group bg-surface border border-surface-border rounded-lg p-6 hover:border-accent-green/40 transition-colors duration-200">
@@ -132,14 +139,14 @@
     {% endif %}
 
     <!-- ═══ SECURE INTAKE NODE ═══ -->
-    <section id="intake" class="max-w-6xl mx-auto px-6 pb-24">
+    <section id="intake" class="max-w-6xl mx-auto px-6 pb-24 scroll-mt-20">
       <div class="max-w-xl mx-auto bg-surface border border-surface-border rounded-lg p-6 md:p-8">
         <h2 class="{% if theme_style == 'cyber_grit' %}font-mono{% else %}font-sans font-semibold{% endif %} text-accent-green text-sm mb-3">{% if theme_style == 'cyber_grit' %}[ INITIATE_SECURE_CONNECTION ]{% else %}Get In Touch{% endif %}</h2>
         <p class="text-zinc-400 text-sm leading-relaxed mb-6">
           {% if theme_style == 'cyber_grit' %}Technical evaluations and emergency triage intakes are managed strictly in writing to ensure cryptographic precision and thorough forensic documentation.{% else %}Ready to get started? Send us a message and we'll get back to you promptly.{% endif %}
         </p>
 
-        <form id="intake" method="post" class="space-y-4">
+        <form id="intake-form" method="post" class="space-y-4">
           {% csrf_token %}
           <div>
             <input type="text" name="identity" placeholder="{% if theme_style == 'cyber_grit' %}Identity / Contact Name{% else %}Your Name / Business{% endif %}" required
@@ -190,7 +197,7 @@
   </footer>
 
   <script>
-    document.getElementById('intake').addEventListener('submit', async (e) => {
+    document.getElementById('intake-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const fb = document.getElementById('intake-feedback');
       const btn = e.target.querySelector('button');

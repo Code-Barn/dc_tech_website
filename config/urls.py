@@ -15,9 +15,21 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+from django.shortcuts import redirect
 from django.urls import include, path
+
+
+def secure_admin_login_redirect(request):
+    if not request.user.is_authenticated:
+        return redirect("oidc_authentication_init")
+    return admin.site.index(request)
+
+
+admin.site.login = secure_admin_login_redirect
+
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("oidc/", include("mozilla_django_oidc.urls")),
     path("", include("core.urls")),
 ]
