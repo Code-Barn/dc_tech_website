@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-[#0B0F19] text-white">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DC_tech // Enterprise Security</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            mono: ['JetBrains Mono', 'Fira Code', 'ui-monospace', 'monospace'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            onyx: '#0B0F19',
+            surface: '#131826',
+            'surface-border': '#1E2538',
+            'accent-green': '#10B981',
+            'accent-amber': '#F59E0B',
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .font-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; }
+    .glow-green { box-shadow: 0 0 12px rgba(16,185,129,0.15); }
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 25s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-onyx text-white antialiased" data-theme="{{ theme_style }}">
+<script>window.THEME_STYLE = '{{ theme_style }}';</script>
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-onyx/95 backdrop-blur border-b border-[#1E2538]">
+    <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between font-mono text-sm">
+      <a href="/" onclick="if(window.location.pathname==='/'){window.scrollTo({top:0,behavior:'smooth'});return false;}" class="text-white font-semibold tracking-tight hover:text-accent-green transition-colors duration-200">DC_tech //</a>
+      <div class="flex items-center gap-6">
+        <nav class="flex items-center gap-4 text-zinc-400">
+          <a href="#capabilities" class="hover:text-white transition-colors duration-200">[ /capabilities ]</a>
+          <a href="#intake" class="hover:text-white transition-colors duration-200">[ /incident-intake ]</a>
+        </nav>
+        <span class="flex items-center gap-2 text-zinc-400">
+          <svg viewBox="0 0 8 8" class="w-2 h-2" aria-hidden="true">
+            <circle cx="4" cy="4" r="3" fill="#10B981">
+              <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+          SYSTEM STATUS: OPERATIONAL
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-14">
+
+    <!-- ═══ HERO ═══ -->
+    <section class="max-w-6xl mx-auto px-6 pt-24 pb-20">
+      <h1 class="{% if theme_style == 'cyber_grit' %}font-mono{% else %}font-sans{% endif %} text-2xl md:text-3xl leading-snug text-white max-w-4xl">
+        {% if theme_style == 'cyber_grit' %}&gt; {% endif %}{{ hero_headline }}
+      </h1>
+      <p class="{% if theme_style == 'cyber_grit' %}font-mono{% else %}font-sans{% endif %} text-zinc-400 mt-6 text-base md:text-lg max-w-3xl">
+        {% if theme_style == 'cyber_grit' %}&gt; {% endif %}{{ hero_sub_text }}
+      </p>
+
+      {% if display_terminal %}
+      <div class="mt-10 bg-[#0B0F19] border border-[#1E2538] rounded-lg p-5 font-mono text-sm leading-relaxed glow-green">
+        <div class="text-zinc-300">
+          {% for label, value in terminal_lines %}
+          <span class="text-accent-green">{{ label }}</span>: {{ value }}<br>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </section>
+
+    <!-- ═══ BLUEPRINT GRID ═══ -->
+    <section id="capabilities" class="max-w-6xl mx-auto px-6 pb-20">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        {% for card in capabilities %}
+        <div class="group bg-surface border border-surface-border rounded-lg p-6 hover:border-accent-green/40 transition-colors duration-200">
+          <h2 class="{% if theme_style == 'cyber_grit' %}font-mono{% else %}font-sans font-semibold{% endif %} text-white text-lg mb-3">{{ card.title }}</h2>
+          <p class="text-zinc-400 text-sm leading-relaxed">{{ card.focus }}</p>
+          <span class="block mt-5 {% if theme_style == 'cyber_grit' %}font-mono{% else %}font-sans{% endif %} text-xs text-zinc-600 group-hover:text-accent-green/60 transition-colors duration-200">{{ card.tech_tag }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- ═══ CLIENT VALIDATION TICKER ═══ -->
+    <section class="border-t border-b border-zinc-800 bg-[#0B0F19] py-4 overflow-hidden">
+      <div class="animate-marquee font-mono text-xs text-white whitespace-nowrap">
+        <div class="flex items-center gap-8 shrink-0">
+          {% for t in testimonials %}
+          <span class="text-accent-green">// [SECURE_LOG] //</span>
+          <span>{{ t.status_tag }} — "{{ t.quote }}" — {{ t.client_info }}</span>
+          {% endfor %}
+        </div>
+        <div class="flex items-center gap-8 shrink-0">
+          {% for t in testimonials %}
+          <span class="text-accent-green">// [SECURE_LOG] //</span>
+          <span>{{ t.status_tag }} — "{{ t.quote }}" — {{ t.client_info }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    {% if remediation_log %}
+    <!-- ═══ BRIEFING FIELD ═══ -->
+    <section class="max-w-6xl mx-auto px-6 pb-20">
+      <div class="bg-surface border border-surface-border rounded-lg p-6">
+        <h2 class="font-mono text-accent-amber text-sm mb-4">[ RECENT_Remediation_LOG ]</h2>
+        <p class="font-mono text-sm text-zinc-300 leading-relaxed">
+          Vector: {{ remediation_log.vector }}. Remediation: {{ remediation_log.remediation }}
+        </p>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- ═══ SECURE INTAKE NODE ═══ -->
+    <section id="intake" class="max-w-6xl mx-auto px-6 pb-24">
+      <div class="max-w-xl mx-auto bg-surface border border-surface-border rounded-lg p-6 md:p-8">
+        <h2 class="{% if theme_style == 'cyber_grit' %}font-mono{% else %}font-sans font-semibold{% endif %} text-accent-green text-sm mb-3">{% if theme_style == 'cyber_grit' %}[ INITIATE_SECURE_CONNECTION ]{% else %}Get In Touch{% endif %}</h2>
+        <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+          {% if theme_style == 'cyber_grit' %}Technical evaluations and emergency triage intakes are managed strictly in writing to ensure cryptographic precision and thorough forensic documentation.{% else %}Ready to get started? Send us a message and we'll get back to you promptly.{% endif %}
+        </p>
+
+        <form id="intake" method="post" class="space-y-4">
+          {% csrf_token %}
+          <div>
+            <input type="text" name="identity" placeholder="{% if theme_style == 'cyber_grit' %}Identity / Contact Name{% else %}Your Name / Business{% endif %}" required
+                   class="w-full bg-onyx border border-surface-border rounded px-4 py-3 text-sm text-white placeholder-zinc-600 {% if theme_style == 'cyber_grit' %}font-mono{% else %}font-sans{% endif %} focus:outline-none focus:border-accent-green/50 transition-colors duration-200">
+          </div>
+          <div>
+            <input type="email" name="email" placeholder="{% if theme_style == 'cyber_grit' %}Email Address{% else %}Your Email Address{% endif %}" required
+                   class="w-full bg-onyx border border-surface-border rounded px-4 py-3 text-sm text-white placeholder-zinc-600 {% if theme_style == 'cyber_grit' %}font-mono{% else %}font-sans{% endif %} focus:outline-none focus:border-accent-green/50 transition-colors duration-200">
+          </div>
+          <div>
+            <textarea name="telemetry" rows="5" placeholder="{% if theme_style == 'cyber_grit' %}Incident description / system telemetry...{% else %}Tell us about your project or issue...{% endif %}" required
+                      class="w-full bg-onyx border border-surface-border rounded px-4 py-3 text-sm text-white placeholder-zinc-600 {% if theme_style == 'cyber_grit' %}font-mono{% else %}font-sans{% endif %} focus:outline-none focus:border-accent-green/50 transition-colors duration-200 resize-y"></textarea>
+          </div>
+          <button type="submit"
+                  class="w-full bg-accent-green text-[#0B0F19] {% if theme_style == 'cyber_grit' %}font-mono{% else %}font-sans font-bold{% endif %} text-sm rounded px-4 py-3 hover:brightness-110 transition-all duration-200">
+            {% if theme_style == 'cyber_grit' %}[ SUBMIT_SYSTEM_REQUEST ]{% else %}Send Message{% endif %}
+          </button>
+        </form>
+        <div id="intake-feedback" class="mt-4 {% if theme_style == 'cyber_grit' %}font-mono{% else %}font-sans{% endif %} text-sm"></div>
+      </div>
+    </section>
+
+    <!-- ═══ EXTERNAL VERIFICATION NODES ═══ -->
+    <section class="max-w-6xl mx-auto px-6 pb-12">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-gray-800 pt-8 mt-12">
+        <a href="#"
+           class="group block border border-gray-800 rounded-lg p-4 hover:border-accent-green/50 transition-colors duration-200">
+          <span class="font-mono text-xs text-white">[ PUBLIC_NODE_01: GOOGLE_VERIFIED_POSTURE ]</span>
+          <p class="font-mono text-xs text-zinc-500 mt-2 leading-relaxed">Submit dynamic feedback log to our official corporate profile tracker.</p>
+        </a>
+        <a href="#"
+           class="group block border border-gray-800 rounded-lg p-4 hover:border-accent-green/50 transition-colors duration-200">
+          <span class="font-mono text-xs text-white">[ PUBLIC_NODE_02: META_FEDERATED_LOG ]</span>
+          <p class="font-mono text-xs text-zinc-500 mt-2 leading-relaxed">Monitor distributed communications, announcements, and network updates.</p>
+        </a>
+        <a href="#"
+           class="group block border border-gray-800 rounded-lg p-4 hover:border-accent-green/50 transition-colors duration-200">
+          <span class="font-mono text-xs text-white">[ PUBLIC_NODE_03: GIT_SOURCE_REPOSITORY ]</span>
+          <p class="font-mono text-xs text-zinc-500 mt-2 leading-relaxed">Inspect active application blueprints and low-level source arrays.</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-surface-border py-6 text-center font-mono text-xs text-zinc-600">
+    DC_tech // Northern Illinois &mdash; Enterprise Security Architecture
+  </footer>
+
+  <script>
+    document.getElementById('intake').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('intake-feedback');
+      const btn = e.target.querySelector('button');
+      btn.disabled = true;
+      btn.textContent = '[ SUBMITTING... ]';
+      try {
+        const resp = await fetch('', {
+          method: 'POST',
+          body: new URLSearchParams(new FormData(e.target)),
+        });
+        const data = await resp.json();
+        if (data.ok) {
+          e.target.reset();
+          const prefix = window.THEME_STYLE === 'cyber_grit' ? '&gt; ' : '';
+          fb.innerHTML = '<span class="text-accent-green">' + prefix + 'Transmission received. We\'ll be in touch.</span>';
+        } else {
+          const msgs = Object.values(data.errors || {}).flat().join('; ');
+          const prefix = window.THEME_STYLE === 'cyber_grit' ? '&gt; Error: ' : 'Error: ';
+          fb.innerHTML = '<span class="text-accent-amber">' + prefix + msgs + '</span>';
+        }
+      } catch {
+        fb.innerHTML = '<span class="text-accent-amber">&gt; Connection error. Please try again.</span>';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '[ SUBMIT_SYSTEM_REQUEST ]';
+      }
+    });
+  </script>
+
+</body>
+</html>

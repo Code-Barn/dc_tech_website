@@ -1,0 +1,11 @@
+.venv
+.venv/
+__pycache__/
+*.pyc
+.git
+.git/
+.gitignore
+.env
+db.sqlite3
+.DS_Store
+*.md
