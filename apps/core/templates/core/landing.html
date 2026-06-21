@@ -35,6 +35,7 @@
     body { font-family: 'Inter', system-ui, sans-serif; }
     .font-mono { font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace; }
     .glow-green { box-shadow: 0 0 12px rgba(16,185,129,0.15); }
+    .hidden-node { display: none !important; }
     @keyframes marquee {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
@@ -47,13 +48,51 @@
     .animate-marquee:hover {
       animation-play-state: paused;
     }
+    #globalEcosystemBar.hidden-node ~ header { top: 0px !important; }
+    #globalEcosystemBar.hidden-node ~ main { padding-top: 56px !important; }
   </style>
 </head>
 <body class="bg-onyx text-white antialiased" data-theme="{{ theme_style }}">
 <script>window.THEME_STYLE = '{{ theme_style }}';</script>
 
+  <!-- ═══ ECOSYSTEM BAR ═══ -->
+  <div id="globalEcosystemBar"
+       class="{% if not user.is_authenticated %}hidden-node{% endif %} fixed top-0 inset-x-0 z-[60] bg-[#0A0D14] border-b border-gray-900"
+       style="height:28px;">
+    <div class="max-w-6xl mx-auto px-6 h-full flex items-center justify-between">
+      <div class="flex items-center gap-4 text-xs font-mono text-zinc-500">
+        <span class="text-zinc-600">[ mesh ]</span>
+        <a href="https://wun.iyou.me" class="hover:text-zinc-300 transition-colors duration-200">iyou_wun // feed</a>
+        <span class="text-zinc-700">|</span>
+        <a href="https://poly.iyou.me" class="hover:text-zinc-300 transition-colors duration-200">iyou_poly // polls</a>
+        <span class="text-zinc-700">|</span>
+        <a href="https://hive.iyou.me" class="hover:text-zinc-300 transition-colors duration-200">iyou_hive // mesh</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="meshBadge"
+              class="hidden text-emerald-500 bg-emerald-950/40 border border-emerald-800/60 px-2 py-0.5 rounded font-mono text-[10px] font-medium">
+          SOVEREIGN_MESH_ACTIVE
+        </span>
+        {% if user.is_authenticated %}
+        <span class="font-mono text-[10px] text-zinc-600">{{ user.username|truncatechars:16 }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var badge = document.getElementById("meshBadge");
+    if (!badge) return;
+
+    fetch("https://home.iyou.me:9001/", { signal: AbortSignal.timeout(300) })
+      .then(function (r) { if (r.ok) badge.classList.remove("hidden"); })
+      .catch(function () {});
+  });
+  </script>
+
   <!-- ═══ HEADER ═══ -->
-  <header class="fixed top-0 inset-x-0 z-50 bg-onyx/95 backdrop-blur border-b border-[#1E2538]">
+  <header class="fixed top-[28px] inset-x-0 z-50 bg-onyx/95 backdrop-blur border-b border-[#1E2538]">
     <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between font-mono text-sm">
       <a href="/" onclick="if(window.location.pathname==='/'){window.scrollTo({top:0,behavior:'smooth'});return false;}" class="text-white font-semibold tracking-tight hover:text-accent-green transition-colors duration-200">DC_tech //</a>
       <div class="flex items-center gap-6">
@@ -73,7 +112,7 @@
     </div>
   </header>
 
-  <main class="pt-14">
+  <main class="pt-[84px]">
 
     <!-- ═══ HERO ═══ -->
     <section class="max-w-6xl mx-auto px-6 pt-24 pb-20">
