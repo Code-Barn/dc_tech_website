@@ -99,7 +99,29 @@
         <nav class="flex items-center gap-4 text-zinc-400">
           <a href="#capabilities" class="hover:text-white transition-colors duration-200">[ /capabilities ]</a>
           <a href="#intake" class="hover:text-white transition-colors duration-200">[ /incident-intake ]</a>
+          {% if theme_style != "cyber_grit" %}
+          {% if user.is_authenticated %}
+          <a href="/admin/" class="font-sans text-zinc-400 hover:text-zinc-100 transition-colors">Dashboard</a>
+          {% else %}
+          <a href="{% url 'oidc_authentication_init' %}" class="font-sans text-zinc-400 hover:text-zinc-100 transition-colors">Portal Login</a>
+          {% endif %}
+          {% endif %}
         </nav>
+        {% if theme_style == "cyber_grit" %}
+        {% if user.is_authenticated %}
+        <a href="/admin/" class="group flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="font-mono text-xs text-emerald-400 group-hover:hidden">SESSION: AUTHENTICATED</span>
+          <span class="hidden font-mono text-xs text-zinc-200 group-hover:inline">&gt; ACCESS_DASHBOARD</span>
+        </a>
+        {% else %}
+        <a href="{% url 'oidc_authentication_init' %}" class="group flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span class="font-mono text-xs text-emerald-400 group-hover:hidden">SYSTEM STATUS: OPERATIONAL</span>
+          <span class="hidden font-mono text-xs text-zinc-200 group-hover:inline">&gt; INITIALIZE_PORTAL_HANDSHAKE?</span>
+        </a>
+        {% endif %}
+        {% else %}
         <span class="flex items-center gap-2 text-zinc-400">
           <svg viewBox="0 0 8 8" class="w-2 h-2" aria-hidden="true">
             <circle cx="4" cy="4" r="3" fill="#10B981">
@@ -108,6 +130,7 @@
           </svg>
           SYSTEM STATUS: OPERATIONAL
         </span>
+        {% endif %}
       </div>
     </div>
   </header>

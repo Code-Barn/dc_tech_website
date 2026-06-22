@@ -34,6 +34,9 @@ ENV PYTHONUNBUFFERED=1
 # Compile optimized asset pipelines for WhiteNoise delivery models
 RUN SECRET_KEY=build-time-fallback-key-only \
     DATABASE_URL=sqlite:///:memory: \
+    OIDC_RP_CLIENT_ID=builder \
+    OIDC_RP_CLIENT_SECRET=builder \
+    OIDC_RP_CALLBACK_URL=builder \
     python manage.py collectstatic --noinput
 
 # Ensure staticfiles are readable by appuser
