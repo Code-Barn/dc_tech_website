@@ -131,11 +131,13 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 APP_NAME_PREFIX = env.str("APP_NAME_PREFIX", default="dctech")
 SESSION_COOKIE_NAME = f"{APP_NAME_PREFIX}_sessionid"
-SESSION_COOKIE_SECURE = not DEBUG
+SESSION_COOKIE_SECURE = True
 SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_NAME = f"{APP_NAME_PREFIX}_csrftoken"
-CSRF_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = True
 CSRF_COOKIE_HTTPONLY = False
+SESSION_COOKIE_SAMESITE = "Lax"
+SESSION_TRUSTED_ORIGINS = [f"https://{APP_NAME_PREFIX}.iyou.me"]
 
 # Email Orchestration Configurations
 EMAIL_BACKEND = env.str("EMAIL_BACKEND", default="django.core.mail.backends.console.EmailBackend")
