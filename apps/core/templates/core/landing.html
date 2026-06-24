@@ -50,6 +50,23 @@
     }
 
   </style>
+  <style>
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden !important;
+        margin: 0;
+        padding: 0;
+    }
+
+    main, section, header, nav {
+        max-width: 100%;
+    }
+
+    #sovereign-ecosystem-topbar {
+        max-width: 100% !important;
+    }
+  </style>
 </head>
 <body class="bg-onyx text-white antialiased" data-theme="{{ theme_style }}">
 <script>window.THEME_STYLE = '{{ theme_style }}';</script>
@@ -60,7 +77,7 @@
   {% endif %}
 
   <!-- ═══ HEADER ═══ -->
-  <header class="fixed {% if user.is_authenticated %}top-[72px]{% else %}top-[28px]{% endif %} inset-x-0 z-50 bg-onyx/95 backdrop-blur border-b border-[#1E2538]">
+  <header class="fixed {% if user.is_authenticated %}top-[72px]{% else %}top-0{% endif %} inset-x-0 z-50 bg-onyx/95 backdrop-blur border-b border-[#1E2538]">
     <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between font-mono text-sm">
       <a href="/" onclick="if(window.location.pathname==='/'){window.scrollTo({top:0,behavior:'smooth'});return false;}" class="text-white font-semibold tracking-tight hover:text-accent-green transition-colors duration-200">DC_tech //</a>
       <div class="flex items-center gap-6">
@@ -103,7 +120,7 @@
     </div>
   </header>
 
-  <main class="{% if user.is_authenticated %}pt-[128px]{% else %}pt-[84px]{% endif %}">
+  <main class="{% if user.is_authenticated %}pt-[128px]{% else %}pt-[56px]{% endif %}">
 
     <!-- ═══ HERO ═══ -->
     <section class="max-w-6xl mx-auto px-6 pt-24 pb-20">
