@@ -9,6 +9,12 @@ class MyOIDCAuthenticationBackend(OIDCAuthenticationBackend):
     def get_username(self, claims):
         return claims.get("sub")
 
+    def filter_users_by_claims(self, claims):
+        did = claims.get("sub")
+        if not did:
+            return self.UserModel.objects.none()
+        return self.UserModel.objects.filter(username=did)
+
     def create_user(self, claims):
         user = super().create_user(claims)
         user.email = claims.get("email", "")
