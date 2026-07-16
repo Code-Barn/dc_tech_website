@@ -21,17 +21,19 @@
 
 Current state: Uses standard `mozilla_django_oidc` defaults. `filter_users_by_claims` overridden to `username=did` (fix for IntegrityError). Needs alignment to canonical pattern.
 
+- [ ] **Scope alignment:** Verify `OIDC_RP_SCOPES = "openid profile email"` in settings.py. Not `"openid"` alone — matches IDP default scope set.
 - [ ] **Rule 1 — Proxy Header:** Add `SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")` to `settings.py`
 - [ ] **Rule 2 — Public Client:** Verify backend inherits `auth.Backend`, not `OIDCAuthenticationBackend`. Remove any `OIDC_RP_CLIENT_SECRET` references.
 - [ ] **Rule 3 — Instance State Relay:** Verify callback view overrides `get_backend_kwargs()`, not `get()`. Verifier must flow through kwargs to backend.
-- [x] **Rule 4 — Sovereign Profile Anchoring:** `filter_users_by_claims` overridden to `username=did`. — Verified
-- [ ] **Privilege evaluation:** Verify `ADMIN_DID` read via `os.environ.get("ADMIN_DID", "")`, not `getattr(settings)`.
+- [ ] **Rule 4 — Sovereign Profile Anchoring:** Verify `get_username()` pinned to `sub` claim. No email-based lookup fallback.
+- [ ] **Privilege evaluation:** Verify `settings.ADMIN_DID` (not `os.environ.get`). Uses `save(update_fields=[...])`.
 - [ ] **Dirty-flag pattern:** Verify `user.save()` only executes when staff/superuser state actually changes.
 - [ ] **Exception guard:** Verify `try/except requests.RequestException` on all back-channel HTTP calls.
 - [ ] **Secret stripping:** Remove `OIDC_RP_CLIENT_SECRET` from container manifests (Helm values.yaml, Docker Compose .env).
+- [ ] **Rule 5 — Logout View:** Add `path("oidc/logout/", OIDCLogoutView.as_view(), name="oidc_logout")` to config/urls.py. Set `LOGOUT_REDIRECT_URL = "/"` in settings.
 
 ## Layer 2 — App-Specific
 
-- [ ]
+- [ ] **Ecosystem Doc Organization:** Standardize repo layout to match iyou_wun precedent — root: `AGENT.md`, `README.md`; `docs/`: `DEVELOPER_GUIDE.md`, `DESIGN_DOC.md`, `TODO.md`, `ecosystem_shared/`, `archive/`.
 
 ---
