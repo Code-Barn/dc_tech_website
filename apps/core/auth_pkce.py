@@ -17,7 +17,7 @@ from urllib.parse import urlencode
 
 import requests
 from django.conf import settings
-from django.contrib.auth.backends import BaseBackend
+from django.contrib.auth.backends import ModelBackend
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 from mozilla_django_oidc.utils import (
@@ -181,12 +181,11 @@ class PKCEOIDCAuthenticationCallbackView(OIDCAuthenticationCallbackView):
 # Authentication Backend — PKCE-only, no client_secret required
 # ---------------------------------------------------------------------------
 
-class PKCEAuthenticationBackend(BaseBackend):
+class PKCEAuthenticationBackend(ModelBackend):
     """Rule 2 + Rule 4 + §6.2: Public client, DID lookup, Sovereign Posture.
 
-    Inherits from django.contrib.auth.Backend (NOT OIDCAuthenticationBackend)
-    to avoid any pre-shared credential checks or OIDC_RP_CLIENT_SECRET
-    enforcement.
+    Inherits from ModelBackend to provide full Django auth integration while
+    avoiding OIDCAuthenticationBackend's OIDC_RP_CLIENT_SECRET enforcement.
     """
 
     def authenticate(self, request, code_verifier=None, nonce=None, **kwargs):

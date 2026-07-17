@@ -13,7 +13,7 @@ import logging
 
 import requests
 from django.conf import settings
-from django.contrib.auth.backends import BaseBackend
+from django.contrib.auth.backends import ModelBackend
 from django.urls import reverse
 from mozilla_django_oidc.utils import absolutify
 
@@ -47,12 +47,11 @@ def evaluate_sovereign_admin_posture(user):
     return user
 
 
-class PKCEAuthenticationBackend(BaseBackend):
+class PKCEAuthenticationBackend(ModelBackend):
     """Rule 2 + Rule 4 + §6.2: Public client, DID lookup, Sovereign Posture.
 
-    Inherits from django.contrib.auth.Backend to avoid any pre-shared
-    credential checks or OIDC_RP_CLIENT_SECRET enforcement that
-    OIDCAuthenticationBackend would impose at __init__ time.
+    Inherits from ModelBackend to provide full Django auth integration while
+    avoiding OIDCAuthenticationBackend's OIDC_RP_CLIENT_SECRET enforcement.
 
     The code verifier proves possession of the original challenge and
     replaces the static shared secret for public clients (RFC 7636).
