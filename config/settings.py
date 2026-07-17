@@ -33,6 +33,7 @@ CSRF_TRUSTED_ORIGINS = env.list(
 )
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+USE_X_FORWARDED_HOST = True
 
 
 # Application definition
@@ -49,7 +50,7 @@ INSTALLED_APPS = [
 ]
 
 AUTHENTICATION_BACKENDS = (
-    "apps.core.auth.MyOIDCAuthenticationBackend",
+    "apps.core.auth.PKCEAuthenticationBackend",
     "django.contrib.auth.backends.ModelBackend",
 )
 
@@ -152,11 +153,14 @@ DEFAULT_FROM_EMAIL = env.str("DEFAULT_FROM_EMAIL", default="noreply@dctech.iyou.
 IDP_BASE_INTERNAL_URL = env.str("IDP_BASE_INTERNAL_URL", default="http://iyou-idp.identity.svc.cluster.local:8000")
 IDP_BASE_PUBLIC_URL = env.str("IDP_BASE_PUBLIC_URL", default="https://iyou.me")
 
-# OIDC Relying Party — all values purely from environment
+# OIDC Relying Party — public client (PKCE S256, no shared secret)
 OIDC_RP_CLIENT_ID = env.str("OIDC_RP_CLIENT_ID")
-OIDC_RP_CLIENT_SECRET = env.str("OIDC_RP_CLIENT_SECRET")
 OIDC_RP_SIGN_ALGO = "RS256"
 OIDC_RP_CALLBACK_URL = env.str("OIDC_RP_CALLBACK_URL")
+OIDC_RP_SCOPES = "openid profile email"
+OIDC_AUTHENTICATION_CALLBACK_URL = "oidc_authentication_callback"
+
+ADMIN_DID = env.str("ADMIN_DID", default="")
 
 OIDC_OP_AUTHORIZATION_ENDPOINT = f"{IDP_BASE_PUBLIC_URL}/openid/authorize/"
 OIDC_OP_TOKEN_ENDPOINT = f"{IDP_BASE_INTERNAL_URL}/openid/token/"
@@ -164,6 +168,7 @@ OIDC_OP_USER_ENDPOINT = f"{IDP_BASE_INTERNAL_URL}/openid/userinfo/"
 OIDC_OP_JWKS_ENDPOINT = f"{IDP_BASE_INTERNAL_URL}/openid/jwks/"
 
 LOGIN_REDIRECT_URL = "/"
+LOGIN_REDIRECT_URL_FAILURE = "/"
 LOGOUT_REDIRECT_URL = "/"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
