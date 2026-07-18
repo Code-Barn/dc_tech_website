@@ -81,8 +81,8 @@
 <body class="bg-onyx text-white antialiased" data-theme="{{ theme_style }}">
 <script>window.THEME_STYLE = '{{ theme_style }}';</script>
 
-  {% include 'core/includes/_ecosystem_bar.html' %}
-  {% include 'core/includes/_standard_header.html' %}
+  {% include "ecosystem_shared/_ecosystem_bar.html" %}
+  {% include "ecosystem_shared/_standard_header.html" %}
 
   <!-- ═══ HEADER ═══ -->
   <header class="fixed {% if user.is_authenticated %}top-[72px]{% else %}top-0{% endif %} inset-x-0 z-50 bg-onyx/95 backdrop-blur border-b border-[#1E2538]">
