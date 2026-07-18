@@ -85,7 +85,7 @@
   {% include "ecosystem_shared/_standard_header.html" %}
 
   <!-- ═══ HEADER ═══ -->
-  <header class="fixed top-[52px] inset-x-0 z-50 bg-onyx/95 backdrop-blur border-b border-[#1E2538]">
+  <header class="sticky top-1 w-full bg-onyx/95 backdrop-blur border-b border-[#1E2538] z-50">
     <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between font-mono text-sm">
       <a href="/" onclick="if(window.location.pathname==='/'){window.scrollTo({top:0,behavior:'smooth'});return false;}" class="text-white font-semibold tracking-tight hover:text-accent-green transition-colors duration-200">DC_tech //</a>
       <div class="flex items-center gap-6">
@@ -128,7 +128,7 @@
     </div>
   </header>
 
-  <main class="pt-[108px]">
+  <main>
 
     <!-- ═══ HERO ═══ -->
     <section class="max-w-6xl mx-auto px-6 pt-24 pb-20">
