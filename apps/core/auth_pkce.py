@@ -221,13 +221,7 @@ class PKCEAuthenticationBackend(ModelBackend):
 
         try:
             token_info = self._do_token_request(token_payload)
-        except requests.ConnectionError:
-            logger.error("Connection refused by token endpoint")
-            return None
-        except requests.Timeout:
-            logger.error("Token endpoint timed out")
-            return None
-        except requests.RequestException as exc:
+        except (requests.RequestException, ValueError, KeyError) as exc:
             logger.error("Token exchange failed: %s", exc)
             return None
 
@@ -241,13 +235,7 @@ class PKCEAuthenticationBackend(ModelBackend):
 
         try:
             user_info = self._do_userinfo_request(token_info)
-        except requests.ConnectionError:
-            logger.error("Connection refused by userinfo endpoint")
-            return None
-        except requests.Timeout:
-            logger.error("UserInfo endpoint timed out")
-            return None
-        except requests.RequestException as exc:
+        except (requests.RequestException, ValueError, KeyError) as exc:
             logger.error("UserInfo request failed: %s", exc)
             return None
 
