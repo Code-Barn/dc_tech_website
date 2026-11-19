@@ -7,9 +7,9 @@ The `urlpatterns` list routes URLs to views. For more information please see:
 from django.contrib import admin
 from django.shortcuts import redirect
 from django.urls import include, path
-from mozilla_django_oidc.views import OIDCLogoutView
 
 from apps.core.auth_pkce import (
+    PKCEOIDCLogoutView,
     PKCEOIDCAuthenticationCallbackView,
     PKCEOIDCAuthenticationRequestView,
 )
@@ -33,7 +33,7 @@ urlpatterns = [
          PKCEOIDCAuthenticationCallbackView.as_view(),
          name="oidc_authentication_callback"),
     path("oidc/logout/",
-         OIDCLogoutView.as_view(),
+         PKCEOIDCLogoutView.as_view(),
          name="oidc_logout"),
     path("", include("core.urls")),
 ]
